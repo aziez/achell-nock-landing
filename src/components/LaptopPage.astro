@@ -1,0 +1,56 @@
+---
+import Layout from "@/layouts/main.astro";
+import { ScrollStoryLaptop } from "@/components/ScrollStoryLaptop";
+import { PdfSuiteShowcase } from "@/components/PdfSuiteShowcase";
+import { DockPreview } from "@/components/DockPreview";
+import { ChellWalkingBuddy } from "@/components/ChellWalkingBuddy";
+import { SITE, type Locale } from "@/lib/site";
+import { getTranslations } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<Layout
+  title={t.meta.laptopTitle}
+  description={t.meta.laptopDescription}
+  locale={locale}
+  path="/laptop"
+>
+  <ScrollStoryLaptop
+    client:load
+    locale={locale}
+    copy={t.story}
+    standalone={true}
+  />
+
+  <PdfSuiteShowcase client:visible locale={locale} copy={t.pdfSuite} />
+
+  <DockPreview client:visible copy={t.dockSection} />
+
+  <section class="mx-auto max-w-4xl px-4 pb-20 text-center sm:px-6">
+    <a
+      href={SITE.microsoftStoreUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="tactile-press inline-flex min-h-[48px] items-center gap-2.5 rounded-md bg-[#E8735F] px-7 py-3 text-sm font-semibold text-[#0B0E18] hover:bg-[#EE826F]"
+    >
+      <svg
+        aria-hidden="true"
+        class="h-4 w-4 shrink-0"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
+        <path
+          d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"
+        ></path>
+      </svg>
+      <span>{t.hero.primaryCta}</span>
+    </a>
+  </section>
+  <ChellWalkingBuddy client:idle locale={locale} copy={t.buddy} />
+</Layout>

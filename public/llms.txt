@@ -1,0 +1,29 @@
+# Achell
+
+> Interactive Dynamic Notch and Floating Dock utility for Windows 10 and Windows 11.
+
+Achell brings an Apple-inspired interactive Dynamic Notch and adaptive Dock to Windows desktops, built natively on .NET 10 WPF with low memory footprint and local-first privacy.
+
+## Key Features
+- **Interactive Dynamic Notch**: Live media playback controls (SMTC), animated visualizer, and unified Windows notifications.
+- **Quick Controls**: One-tap toggles for Wi-Fi, Bluetooth, Focus / Do Not Disturb, and Master Volume.
+- **Adaptive Floating Dock**: Pointer-driven spring magnification dock and taskbar integration.
+- **File Shelf & Clipboard**: Temporary drag-and-drop file shelf across virtual desktops and clipboard history.
+- **Productivity & Integrations**: Focus Pomodoro timer, Notes, Tasks, PDF Tools, Google Calendar OAuth, GitHub updates, and built-in AI / MCP support.
+
+## System Requirements
+- OS: Windows 10 (build 19041 or later) / Windows 11
+- Architecture: x64 & ARM64
+- Distribution: Microsoft Store (MSIX)
+
+## Official Pages
+- [Home (English)](https://achell.app/)
+- [Home (Bahasa Indonesia)](https://achell.app/id/)
+- [Interactive Laptop Mockup (EN)](https://achell.app/laptop)
+- [Interactive Laptop Mockup (ID)](https://achell.app/id/laptop)
+- [Privacy Policy (EN)](https://achell.app/privacy)
+- [Kebijakan Privasi (ID)](https://achell.app/id/privacy)
+- [Support & FAQ (EN)](https://achell.app/support)
+- [Bantuan & FAQ (ID)](https://achell.app/id/support)
+- [Terms of Service (EN)](https://achell.app/terms)
+- [Ketentuan Layanan (ID)](https://achell.app/id/terms)

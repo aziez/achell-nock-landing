@@ -1,0 +1,60 @@
+---
+import Layout from "@/layouts/main.astro";
+import type { Locale } from "@/lib/site";
+import { getTranslations } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const p = t.privacyPage;
+---
+
+<Layout
+  title={t.meta.privacyTitle}
+  description={t.meta.privacyDescription}
+  locale={locale}
+  path="/privacy"
+>
+  <article class="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
+    <span
+      class="inline-block rounded-sm border border-[#34D399]/30 bg-[#34D399]/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#34D399]"
+    >
+      {p.badge}
+    </span>
+    <h1 class="type-headline mt-4 text-3xl font-bold text-[#F4EEE1] sm:text-5xl">
+      {p.title}
+    </h1>
+    <p class="mt-2 text-sm text-[#8D96AE]">{p.updated}</p>
+
+    <p
+      class="mt-6 rounded-xl border border-[#F4EEE1]/10 bg-[#151B2A] p-5 text-sm leading-relaxed text-[#F4EEE1]/90 sm:text-base"
+    >
+      {p.intro}
+    </p>
+
+    <div class="mt-10 space-y-8">
+      {
+        p.sections.map((sec) => (
+          <section class="space-y-3">
+            <h2 class="font-display text-xl font-bold text-[#F4EEE1]">
+              {sec.heading}
+            </h2>
+            <p class="max-w-prose text-sm leading-relaxed text-[#AEB5C8] sm:text-base">
+              {sec.body}
+            </p>
+            {"bullets" in sec && sec.bullets && (
+              <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#AEB5C8]">
+                {sec.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))
+      }
+    </div>
+  </article>
+</Layout>

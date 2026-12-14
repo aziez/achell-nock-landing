@@ -1,0 +1,115 @@
+---
+import Layout from "@/layouts/main.astro";
+import { HeroSection } from "@/components/HeroSection";
+import { ScrollStoryLaptop } from "@/components/ScrollStoryLaptop";
+import { PdfSuiteShowcase } from "@/components/PdfSuiteShowcase";
+import { FeatureShowcase } from "@/components/FeatureShowcase";
+import { ArchitectureBand } from "@/components/ArchitectureBand";
+import { DockPreview } from "@/components/DockPreview";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { ChellWalkingBuddy } from "@/components/ChellWalkingBuddy";
+import { SITE, getLocalizedPath, type Locale } from "@/lib/site";
+import { getTranslations } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const supportHref = getLocalizedPath("/support", locale);
+const laptopHref = getLocalizedPath("/laptop", locale);
+---
+
+<Layout
+  title={t.meta.homeTitle}
+  description={t.meta.homeDescription}
+  locale={locale}
+  path="/"
+  includeSoftwareSchema={true}
+  faqSchema={t.faq.items}
+>
+  <!-- 1. Apple-Keynote Hero with Three.js Atmosphere & Live Achell Pill -->
+  <HeroSection client:load copy={t.hero} storeUrl={SITE.microsoftStoreUrl} />
+
+  <!-- 2. GSAP ScrollTrigger Sticky Interactive Windows 11 Laptop Running Real Achell UI -->
+  <ScrollStoryLaptop
+    client:load
+    locale={locale}
+    copy={t.story}
+    laptopHref={laptopHref}
+  />
+
+  <!-- 3. Authentic 14-Tool Offline PDF & Image Suite + Chell Radial Drawer -->
+  <PdfSuiteShowcase client:visible locale={locale} copy={t.pdfSuite} />
+
+  <!-- 4. Asymmetric Feature Showcase with Unified Gradient-Border Flashlight & Liquid Glass -->
+  <FeatureShowcase client:visible locale={locale} copy={t.showcase} />
+
+  <!-- 4. High-Contrast Full-Bleed Warm Paper Native Engineering & Theme Triad Band -->
+  <ArchitectureBand client:visible locale={locale} copy={t.architecture} />
+
+  <!-- 5. Tactile Chell Dock Physics Playground -->
+  <DockPreview client:visible copy={t.dockSection} />
+
+  <!-- 6. Compact Editorial FAQ with FAQPage JSON-LD -->
+  <FaqAccordion
+    client:visible
+    eyebrow={t.faq.eyebrow}
+    title={t.faq.title}
+    items={t.faq.items}
+  />
+
+  <!-- 7. Focused Final Conversion Band -->
+  <section class="mx-auto max-w-5xl px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
+    <div
+      class="relative overflow-hidden rounded-2xl border border-[#F4EEE1]/12 bg-[#121726] px-6 py-12 text-center sm:px-14 sm:py-16"
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_75%_at_50%_0%,rgba(232,115,95,0.16),transparent_68%)]"
+      />
+      <div class="relative z-10 mx-auto max-w-2xl">
+        <p class="text-xs font-semibold tracking-[0.16em] text-[#E8735F] uppercase">
+          {t.cta.eyebrow}
+        </p>
+        <h2 class="type-headline mt-3 text-3xl font-bold text-[#F4EEE1] sm:text-4xl">
+          {t.cta.title}
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#AEB5C8] sm:text-base">
+          {t.cta.subtitle}
+        </p>
+        <div
+          class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
+        >
+          <a
+            href={SITE.microsoftStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tactile-press inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-[#E8735F] px-6 py-3 text-sm font-semibold text-[#0B0E18] hover:bg-[#EE826F] sm:w-auto"
+          >
+            <svg
+              aria-hidden="true"
+              class="h-4 w-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"
+              ></path>
+            </svg>
+            <span>{t.cta.button}</span>
+          </a>
+          <a
+            href={supportHref}
+            class="tactile-press inline-flex min-h-[48px] w-full items-center justify-center rounded-md border border-[#F4EEE1]/16 bg-[#151B2A] px-6 py-3 text-sm font-semibold text-[#F4EEE1] hover:border-[#F4EEE1]/30 hover:bg-[#1E2638] sm:w-auto"
+          >
+            {t.cta.secondary}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Walking Personal Assistant Mascot (Si Chell Jalan-Jalan) -->
+  <ChellWalkingBuddy client:idle locale={locale} copy={t.buddy} />
+</Layout>
